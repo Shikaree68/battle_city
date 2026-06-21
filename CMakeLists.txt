@@ -1,21 +1,24 @@
 cmake_minimum_required(VERSION 3.11 FATAL_ERROR)
 
+# Имя проекта и инициализация
 set(PROJECT_NAME BattleCity)
-project(${PROJECT_NAME})
+project(${PROJECT_NAME} LANGUAGES CXX)
 
-set(CMAKE_CXX_STANDARD 17)
-if(CMAKE_CXX_COMPILER_ID MATCHES "MSVC")
-    set(
-        CMAKE_CXX_FLAGS_DEBUG
-        "${CMAKE_CXX_FLAGS_DEBUG} /JMC"
-    )
+# Включаем современный стандарт C++20 для всего проекта
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+# Настройка флагов предупреждений и отладки для разных компиляторов
+if(MSVC)
+    set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} /JMC")
+    # /W4 включает строгие предупреждения в Visual Studio
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} /W4")
 else()
-    set(
-        CMAKE_CXX_FLAGS
-        "${CMAKE_CXX_FLAGS} -pthread -Wall -Wextra -pedantic -Wno-unused-parameter -Wno-implicit-fallthrough"
-    )
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -pthread -Wall -Wextra -pedantic -Wno-unused-parameter -Wno-implicit-fallthrough")
 endif()
 
+# Описание исполняемого файла и всех его исходников
 add_executable(${PROJECT_NAME} 
     src/main.cpp
     src/Renderer/shader_program.cpp
@@ -80,26 +83,32 @@ add_executable(${PROJECT_NAME}
     res/resources.json
 )
 
+# Автоматически делать BattleCity главным проектом при открытии в Visual Studio
+set_property(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} PROPERTY VS_STARTUP_PROJECT ${PROJECT_NAME})
+
+# Отключаем сборку лишних файлов (тестов и документации) для GLFW
 set(GLFW_BUILD_DOCS OFF CACHE BOOL "" FORCE)
 set(GLFW_BUILD_TESTS OFF CACHE BOOL "" FORCE)
 set(GLFW_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
 set(GLFW_INSTALL OFF CACHE BOOL "" FORCE)
 
+# Подключаем внешние зависимости
 add_subdirectory(external/glfw)
-target_link_libraries(${PROJECT_NAME} glfw)
+target_link_libraries(${PROJECT_NAME} PRIVATE glfw)
 
 add_subdirectory(external/glad)
-target_link_libraries(${PROJECT_NAME} glad)
+target_link_libraries(${PROJECT_NAME} PRIVATE glad)
 
 add_subdirectory(external/glm)
-target_link_libraries(${PROJECT_NAME} glm)
+target_link_libraries(${PROJECT_NAME} PRIVATE glm)
 
-include_directories(external/rapidjson/include)
+# Специфичное подключение rapidjson (только заголовки) через современный таргет
+target_include_directories(${PROJECT_NAME} PRIVATE external/rapidjson/include)
 
+# Куда складывать готовый .exe файл
 set_target_properties(${PROJECT_NAME} PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin/)
 
-#set_property(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} PROPERTY VS_STARTUP_PROJECT ${PROJECT_NAME})
-
+# Копирование ресурсов (картинок, шейдеров) в папку с готовым .exe файлом после сборки
 add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD 
                     COMMAND ${CMAKE_COMMAND} -E copy_directory
                     ${CMAKE_SOURCE_DIR}/res $<TARGET_FILE_DIR:${PROJECT_NAME}>/res)

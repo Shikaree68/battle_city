@@ -55,7 +55,7 @@ StartScreen::StartScreen(const std::vector<std::string> &start_screen_descriptio
 	: game_(game)
 	, current_menu_selection_(0)
 	, menu_sprite_(std::make_pair(ResourceManager::GetSprite("menu"), glm::vec2(11 * BLOCK_SIZE, STARTSCREEN_HEIGHT - start_screen_description.size() * BLOCK_SIZE - MENU_HEIGHT - 5 * BLOCK_SIZE)))
-	, tank_sprite_(std::make_pair(ResourceManager::GetSprite("tank_right_state"), glm::vec2(8 * BLOCK_SIZE, menu_sprite_.second.y + 6 * BLOCK_SIZE  - 2 * current_menu_selection_ * BLOCK_SIZE)))
+	, tank_sprite_(std::make_pair(ResourceManager::GetSprite("player1_yellow_tank_type1_sprite_right"), glm::vec2(8 * BLOCK_SIZE, menu_sprite_.second.y + 6 * BLOCK_SIZE  - 2 * current_menu_selection_ * BLOCK_SIZE)))
 	, tank_sprite_animator_(tank_sprite_.first)
 	, key_released_(true) {
 	if (start_screen_description.empty()) {
