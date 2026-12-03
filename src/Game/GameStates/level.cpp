@@ -12,6 +12,7 @@
 #include <GLFW/glfw3.h>
 #include <iostream>
 #include <algorithm>
+#include <cmath>
 
 using namespace std::literals;
 

@@ -11,11 +11,11 @@ Water::Water(const glm::vec2& position,
 			 const float layer)
 	: GameObject(GameObject::Type::Water, position, size, rotation, layer)
 	, sprite_(ResourceManager::GetSprite("water"s))
-	, sprite_animator_(sprite_)
 	, block_offsets_ {glm::vec2(0, size_.y / 2.f),
 					  glm::vec2(size_.x / 2.f, size_.y / 2.f),
 					  glm::vec2(0,0),
-					  glm::vec2(size_.x / 2.f, 0)} {
+					  glm::vec2(size_.x / 2.f, 0)}
+	, sprite_animator_(sprite_) {
 	colliders_.emplace_back(glm::vec2(0), size_);
 }
 

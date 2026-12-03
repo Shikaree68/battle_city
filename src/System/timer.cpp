@@ -1,8 +1,8 @@
 #include "timer.h"
 
 Timer::Timer() 
-: is_active_(false)
-, time_left_(0){}
+: time_left_(0)
+, is_active_(false) {}
 
 void Timer::Update(const double delta) {
 	if(is_active_) {

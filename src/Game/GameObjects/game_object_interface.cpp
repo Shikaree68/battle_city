@@ -2,11 +2,11 @@
 
 GameObject::GameObject(Type type, const glm::vec2 &position,
 					   const glm::vec2 &size, const float rotation, const float layer)
-	: type_(type)
-	, position_(position)
+	: position_(position)
 	, size_(size)
 	, rotation_(rotation)
 	, layer_(layer)
+	, type_(type)
 	, direction_(0, 1.f)
 	, velocity_(0) {}
 

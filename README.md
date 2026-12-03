@@ -66,8 +66,21 @@ JSON.
 - **CMake** 3.11 или новее.
 - Компилятор с поддержкой **C++20**: MSVC 2022/2026, GCC 10+, Clang 12+.
 - Видеокарта и драйвер с поддержкой **OpenGL 4.6**.
-- Windows — основная платформа проекта; сборка под Linux/macOS возможна, но не
-  тестировалась.
+- Windows — основная платформа проекта; Linux и macOS поддерживаются на уровне
+  исходников и CMake.
+
+## Проверенные конфигурации
+
+| Платформа | Компилятор / окружение | Результат |
+| --- | --- | --- |
+| Windows 11 | MinGW-w64 GCC 13.2.0, Ninja, CMake 3.29 | ✅ сборка и запуск |
+| Linux (WSL2, Ubuntu 26.04) | GCC 15.2.0, CMake 4.2, X11 | ✅ сборка и запуск (Mesa/llvmpipe) |
+| Windows | MSVC 2022/2026 | ⚠️ не проверялось: Visual Studio не установлена |
+| macOS | AppleClang | ⚠️ не проверялось |
+
+Запуск под WSL2 выполнялся с программным рендерингом Mesa; для этого
+использовались переменные `LIBGL_ALWAYS_SOFTWARE=1` и
+`MESA_GL_VERSION_OVERRIDE=4.6`. На реальном GPU с OpenGL 4.6 они не нужны.
 
 ## Сборка и запуск
 
@@ -109,6 +122,18 @@ cmake --build build --config Release
 build\bin\Release\BattleCity.exe
 ```
 
+Если Visual Studio не установлена, можно собрать через MinGW-w64 и Ninja:
+
+```bat
+set CC=gcc
+set CXX=g++
+cmake -S . -B build-mingw -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build-mingw
+build-mingw\bin\BattleCity.exe
+```
+
+> MinGW-w64 и Ninja должны быть в `PATH` (например, из MSYS2 или Strawberry Perl).
+
 ### 3. Сборка на Linux/macOS
 
 Установите зависимости (пример для Debian/Ubuntu):
@@ -127,6 +152,22 @@ cmake --build build -j
 
 > Ресурсы (`res/`) автоматически копируются рядом с исполняемым файлом на этапе
 > пост-сборки, поэтому запускать игру нужно из папки с бинарником.
+
+## Кросс-компиляция
+
+Готового кросс-тулчейна в репозитории нет. Платформенного кода в игре почти нет:
+окно, ввод и контекст OpenGL инкапсулированы в GLFW, поэтому сборка под другую ОС
+возможна при наличии:
+
+- CMake toolchain-файла и sysroot целевой системы;
+- компилятора с поддержкой C++20 для целевой платформы;
+- заголовков и библиотек OpenGL, а на Linux — ещё и X11 (RandR, Xinerama,
+  Xcursor, XInput, XShape).
+
+Все библиотеки, кроме системных, уже лежат в `external/`. Проверена нативная
+сборка под Windows и Linux; кросс-сборка «Windows → Linux» в текущем окружении
+не настраивалась — для неё нужен отдельный `x86_64-linux-gnu` toolchain и sysroot
+с перечисленными библиотеками.
 
 ## Структура проекта
 
