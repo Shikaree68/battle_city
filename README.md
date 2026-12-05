@@ -1,5 +1,9 @@
 # Battle City
 
+[![CI](https://github.com/Shikaree68/battle_city/actions/workflows/ci.yml/badge.svg)](https://github.com/Shikaree68/battle_city/actions/workflows/ci.yml)
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+
+
 Учебный клон классической **Battle City** (NES, 1985) на **C++20** и
 **OpenGL 4.6 Core**, созданный по серии видеоуроков канала **SimpleCoding**.
 Внутри — спрайтовый рендерер, физика на AABB и загрузка уровней и ресурсов из
