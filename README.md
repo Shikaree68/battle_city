@@ -1,3 +1,5 @@
+<p align="center"><sub><b>Русский</b> · <a href="README.en.md">English</a></sub></p>
+
 # Battle City
 
 [![CI](https://github.com/Shikaree68/battle_city/actions/workflows/ci.yml/badge.svg)](https://github.com/Shikaree68/battle_city/actions/workflows/ci.yml)
