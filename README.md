@@ -2,6 +2,10 @@
 
 [![CI](https://github.com/Shikaree68/battle_city/actions/workflows/ci.yml/badge.svg)](https://github.com/Shikaree68/battle_city/actions/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+[![C++20](https://img.shields.io/badge/C%2B%2B-20-00599C?style=flat-square&logo=cplusplus&logoColor=white)](#)
+[![OpenGL 4.6](https://img.shields.io/badge/OpenGL-4.6-5586A4?style=flat-square&logo=opengl&logoColor=white)](#)
+[![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-4E4E4E?style=flat-square)](#)
+[![CMake](https://img.shields.io/badge/CMake-3.11%2B-064F8C?style=flat-square&logo=cmake&logoColor=white)](#)
 
 
 Учебный клон классической **Battle City** (NES, 1985) на **C++20** и
@@ -14,6 +18,12 @@ JSON.
 > ⚠️ Проект находится в активной разработке. Реализованы рендерер, физика,
 > стартовый экран и управляемый танк; логика противников и прохождение уровней
 > ещё в процессе (см. [«Статус и планы»](#статус-и-планы)).
+
+## Скриншоты
+
+| Стартовый экран | Игровой процесс |
+| :---: | :---: |
+| ![Стартовый экран](docs/screenshots/start.png) | ![Игровой процесс](docs/screenshots/gameplay.png) |
 
 ## Источник и благодарности
 
