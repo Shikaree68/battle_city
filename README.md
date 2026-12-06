@@ -3,6 +3,7 @@
 # Battle City
 
 [![CI](https://github.com/Shikaree68/battle_city/actions/workflows/ci.yml/badge.svg)](https://github.com/Shikaree68/battle_city/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Shikaree68/battle_city?display_name=tag&sort=semver)](https://github.com/Shikaree68/battle_city/releases/latest)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![C++20](https://img.shields.io/badge/C%2B%2B-20-00599C?style=flat-square&logo=cplusplus&logoColor=white)](#)
 [![OpenGL 4.6](https://img.shields.io/badge/OpenGL-4.6-5586A4?style=flat-square&logo=opengl&logoColor=white)](#)
@@ -91,14 +92,25 @@ JSON.
 | --- | --- | --- |
 | Windows 11 | MinGW-w64 GCC 13.2.0, Ninja, CMake 3.29 | ✅ сборка и запуск |
 | Linux (WSL2, Ubuntu 26.04) | GCC 15.2.0, CMake 4.2, X11 | ✅ сборка и запуск (Mesa/llvmpipe) |
-| Windows | MSVC 2022/2026 | ⚠️ не проверялось: Visual Studio не установлена |
+| Windows | MSVC 2022, x64 (GitHub Actions) | ✅ сборка (CI) |
+| Linux | GCC и Clang (GitHub Actions) | ✅ сборка (CI) |
 | macOS | AppleClang | ⚠️ не проверялось |
+
+Сборка автоматически проверяется в CI на трёх конфигурациях: GCC и Clang под
+Linux, MSVC под Windows.
 
 Запуск под WSL2 выполнялся с программным рендерингом Mesa; для этого
 использовались переменные `LIBGL_ALWAYS_SOFTWARE=1` и
 `MESA_GL_VERSION_OVERRIDE=4.6`. На реальном GPU с OpenGL 4.6 они не нужны.
 
 ## Сборка и запуск
+
+### 0. Готовая сборка
+
+Чтобы просто поиграть, собирать проект не нужно: скачайте
+`BattleCity-windows-x64.zip` со страницы
+[Releases](https://github.com/Shikaree68/battle_city/releases/latest),
+распакуйте архив и запустите `BattleCity.exe` — папка `res` уже лежит рядом.
 
 ### 1. Клонирование
 
