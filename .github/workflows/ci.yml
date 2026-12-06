@@ -50,7 +50,7 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y cmake ninja-build g++
+          sudo apt-get install -y cmake ninja-build g++ libgl1-mesa-dev xorg-dev
 
       - name: Configure
         run: cmake -S . -B build-tests -G Ninja -DCMAKE_BUILD_TYPE=Debug -DBATTLE_CITY_BUILD_TESTS=ON

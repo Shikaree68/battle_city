@@ -181,6 +181,20 @@ cmake --build build -j
 > Ресурсы (`res/`) автоматически копируются рядом с исполняемым файлом на этапе
 > пост-сборки, поэтому запускать игру нужно из папки с бинарником.
 
+### 4. Тесты
+
+Юнит-тесты написаны на GoogleTest и запускаются через CTest. Сборка тестов
+включается опцией `BATTLE_CITY_BUILD_TESTS`:
+
+```bash
+cmake -S . -B build-tests -G Ninja -DCMAKE_BUILD_TYPE=Debug -DBATTLE_CITY_BUILD_TESTS=ON
+cmake --build build-tests --target battle_city_tests
+ctest --test-dir build-tests --output-on-failure
+```
+
+Покрыты чистая логика столкновений AABB, таймер и покадровая анимация спрайтов.
+Тесты выполняются в CI на Linux и Windows.
+
 ## Кросс-компиляция
 
 Готового кросс-тулчейна в репозитории нет. Платформенного кода в игре почти нет:

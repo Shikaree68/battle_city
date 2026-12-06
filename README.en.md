@@ -183,6 +183,20 @@ cmake --build build -j
 > Resources (`res/`) are copied next to the executable during the post-build
 > step, so the game must be launched from the directory containing the binary.
 
+### 4. Tests
+
+Unit tests use GoogleTest and run through CTest. Test builds are enabled with
+the `BATTLE_CITY_BUILD_TESTS` option:
+
+```bash
+cmake -S . -B build-tests -G Ninja -DCMAKE_BUILD_TYPE=Debug -DBATTLE_CITY_BUILD_TESTS=ON
+cmake --build build-tests --target battle_city_tests
+ctest --test-dir build-tests --output-on-failure
+```
+
+The tests cover the pure AABB collision logic, the timer and sprite frame
+animation. They run in CI on Linux and Windows.
+
 ## Cross-compilation
 
 There is no ready-made cross toolchain in the repository. The game has almost
