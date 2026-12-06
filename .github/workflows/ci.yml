@@ -38,6 +38,29 @@ jobs:
       - name: Build
         run: cmake --build build
 
+  tests:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build g++
+
+      - name: Configure
+        run: cmake -S . -B build-tests -G Ninja -DCMAKE_BUILD_TYPE=Debug -DBATTLE_CITY_BUILD_TESTS=ON
+
+      - name: Build tests
+        run: cmake --build build-tests --target battle_city_tests
+
+      - name: Run tests
+        run: ctest --test-dir build-tests --output-on-failure
+
   windows:
     name: Windows / MSVC
     runs-on: windows-latest
@@ -48,10 +71,13 @@ jobs:
           submodules: recursive
 
       - name: Configure
-        run: cmake -S . -B build -A x64 -DCMAKE_BUILD_TYPE=Release
+        run: cmake -S . -B build -A x64 -DCMAKE_BUILD_TYPE=Release -DBATTLE_CITY_BUILD_TESTS=ON
 
       - name: Build
         run: cmake --build build --config Release --parallel
+
+      - name: Run tests
+        run: ctest --test-dir build -C Release --output-on-failure
 
       - name: Package
         run: Compress-Archive -Path build/bin/Release/* -DestinationPath BattleCity-windows-x64.zip

@@ -4,6 +4,8 @@ cmake_minimum_required(VERSION 3.11 FATAL_ERROR)
 set(PROJECT_NAME BattleCity)
 project(${PROJECT_NAME} LANGUAGES CXX)
 
+option(BATTLE_CITY_BUILD_TESTS "Build unit tests" OFF)
+
 # Включаем современный стандарт C++20 для всего проекта
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -49,6 +51,7 @@ add_executable(${PROJECT_NAME}
     
     src/Physics/physics_engine.h
     src/Physics/physics_engine.cpp
+    src/Physics/collision.h
 
     src/Game/game.cpp
     src/Game/game.h
@@ -112,3 +115,8 @@ set_target_properties(${PROJECT_NAME} PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAK
 add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD 
                     COMMAND ${CMAKE_COMMAND} -E copy_directory
                     ${CMAKE_SOURCE_DIR}/res $<TARGET_FILE_DIR:${PROJECT_NAME}>/res)
+
+if(BATTLE_CITY_BUILD_TESTS)
+    enable_testing()
+    add_subdirectory(tests)
+endif()

@@ -21,7 +21,8 @@ void PhysicsEngine::Update(const double delta) {
 
 		AlignDynamicObject(dynamic_object);
 
-		auto [dynamic_object_collision_direction, object_collision_direction] = GetOppositeCollisionDirections(dynamic_object);
+		auto [dynamic_object_collision_direction, object_collision_direction] =
+			GetOppositeCollisionDirections(dynamic_object->GetDirection());
 
 		bool has_collision = false;
 		const auto new_position = dynamic_object->GetPosition() +
@@ -65,28 +66,6 @@ void PhysicsEngine::SetCurrentLevel(std::shared_ptr<Level> level) {
 	dynamic_objects_.clear();
 	level_->InitPhysics();
 }
-bool PhysicsEngine::CheckIntersection(const Collider &collider1, const glm::vec2 &position1,
-									  const Collider &collider2, const glm::vec2 &position2) {
-	const glm::vec2 collider1_bottom_left_world = collider1.bounding_box.bottom_left + position1;
-	const glm::vec2 collider1_top_right_world = collider1.bounding_box.top_right + position1;
-
-	const glm::vec2 collider2_bottom_left_world = collider2.bounding_box.bottom_left + position2;
-	const glm::vec2 collider2_top_right_world = collider2.bounding_box.top_right + position2;
-
-	if (collider1_bottom_left_world.x >= collider2_top_right_world.x) {
-		return false;
-	}
-	if (collider1_top_right_world.x <= collider2_bottom_left_world.x) {
-		return false;
-	}
-	if (collider1_bottom_left_world.y >= collider2_top_right_world.y) {
-		return false;
-	}
-	if (collider1_top_right_world.y <= collider2_bottom_left_world.y) {
-		return false;
-	}
-	return true;
-}
 
 void PhysicsEngine::AlignDynamicObject(std::shared_ptr<GameObject> dynamic_object) {
 	if (dynamic_object->GetDirection().x != 0.f) {
@@ -97,20 +76,4 @@ void PhysicsEngine::AlignDynamicObject(std::shared_ptr<GameObject> dynamic_objec
 									dynamic_object->GetPosition().y });
 	}
 }
-
-std::pair<CollisionDirection, CollisionDirection> PhysicsEngine::GetOppositeCollisionDirections(std::shared_ptr<GameObject> dynamic_object) {
-	CollisionDirection main_collision_direction = CollisionDirection::Right;
-	CollisionDirection opposite_collision_direction = CollisionDirection::Left;
-	if (dynamic_object->GetDirection().x < 0) {
-		main_collision_direction = CollisionDirection::Left;
-		opposite_collision_direction = CollisionDirection::Right;
-	} else if (dynamic_object->GetDirection().y > 0) {
-		main_collision_direction = CollisionDirection::Bottom;
-		opposite_collision_direction = CollisionDirection::Top;
-	} else if (dynamic_object->GetDirection().y < 0) {
-		main_collision_direction = CollisionDirection::Top;
-		opposite_collision_direction = CollisionDirection::Bottom;
-	}
-	return { main_collision_direction ,opposite_collision_direction };
-}
-}
+}  // namespace Physics

@@ -1,6 +1,6 @@
 #include "timer.h"
 
-Timer::Timer() 
+Timer::Timer()
 : time_left_(0)
 , is_active_(false) {}
 
@@ -9,7 +9,9 @@ void Timer::Update(const double delta) {
 		time_left_ -= delta;
 		if(time_left_ <= 0) {
 			is_active_ = false;
-			callback_();
+			if(callback_) {
+				callback_();
+			}
 		}
 	}
 }
@@ -20,5 +22,5 @@ void Timer::Start(const double duration) {
 }
 
 void Timer::SetCallback(std::function<void()> callback) {
-	callback_ = callback;
+	callback_ = std::move(callback);
 }
