@@ -3,6 +3,7 @@
 # Battle City
 
 [![CI](https://github.com/Shikaree68/battle_city/actions/workflows/ci.yml/badge.svg)](https://github.com/Shikaree68/battle_city/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Shikaree68/battle_city?display_name=tag&sort=semver)](https://github.com/Shikaree68/battle_city/releases/latest)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![C++20](https://img.shields.io/badge/C%2B%2B-20-00599C?style=flat-square&logo=cplusplus&logoColor=white)](#)
 [![OpenGL 4.6](https://img.shields.io/badge/OpenGL-4.6-5586A4?style=flat-square&logo=opengl&logoColor=white)](#)
@@ -93,14 +94,25 @@ videos belong to the SimpleCoding author.
 | --- | --- | --- |
 | Windows 11 | MinGW-w64 GCC 13.2.0, Ninja, CMake 3.29 | ✅ build and run |
 | Linux (WSL2, Ubuntu 26.04) | GCC 15.2.0, CMake 4.2, X11 | ✅ build and run (Mesa/llvmpipe) |
-| Windows | MSVC 2022/2026 | ⚠️ not verified: Visual Studio is not installed |
+| Windows | MSVC 2022, x64 (GitHub Actions) | ✅ build (CI) |
+| Linux | GCC and Clang (GitHub Actions) | ✅ build (CI) |
 | macOS | AppleClang | ⚠️ not verified |
+
+The build is checked automatically in CI on three configurations: GCC and Clang
+on Linux, MSVC on Windows.
 
 The WSL2 run used Mesa software rendering with the
 `LIBGL_ALWAYS_SOFTWARE=1` and `MESA_GL_VERSION_OVERRIDE=4.6` variables. They are
 not needed on a real GPU with OpenGL 4.6.
 
 ## Build and run
+
+### 0. Prebuilt binary
+
+To just play the game, you do not need to build anything: download
+`BattleCity-windows-x64.zip` from the
+[Releases](https://github.com/Shikaree68/battle_city/releases/latest) page,
+unpack it and run `BattleCity.exe` — the `res` folder is already next to it.
 
 ### 1. Clone
 
