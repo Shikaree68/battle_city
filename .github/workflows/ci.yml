@@ -54,7 +54,7 @@ jobs:
         run: cmake --build build --config Release --parallel
 
       - name: Package
-        run: Compress-Archive -Path build/bin/* -DestinationPath BattleCity-windows-x64.zip
+        run: Compress-Archive -Path build/bin/Release/* -DestinationPath BattleCity-windows-x64.zip
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
