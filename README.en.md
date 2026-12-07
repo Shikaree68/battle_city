@@ -28,6 +28,13 @@ loaded from JSON.
 | :---: | :---: |
 | ![Start screen](docs/screenshots/start.png) | ![Gameplay](docs/screenshots/gameplay.png) |
 
+## Demo
+
+![Gameplay demo](docs/screenshots/gameplay.gif)
+
+> Recorded from the Windows build: the start screen, level start, tank movement
+> and shots into a brick wall.
+
 ## Source and acknowledgements
 
 The project is based on the **SimpleCoding** course:
