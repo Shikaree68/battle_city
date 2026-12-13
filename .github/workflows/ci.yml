@@ -103,7 +103,7 @@ jobs:
           name: BattleCity-windows-x64
 
       - name: Create GitHub release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: BattleCity-windows-x64.zip
           generate_release_notes: true
